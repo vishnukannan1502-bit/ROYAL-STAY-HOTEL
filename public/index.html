@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataDB Studio — Relational DBMS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo">S</span>
+        <div>
+          <div class="brand-title">StrataDB Studio</div>
+          <div class="brand-sub">Paged Storage · B+Tree · WAL ACID</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="db-pill" id="db-badge">db: default</div>
+        <div class="tx-controls">
+          <span class="tx-badge" id="tx-badge">AUTOCOMMIT</span>
+          <button class="btn btn-sm" id="btn-begin" title="Start explicit transaction">BEGIN</button>
+          <button class="btn btn-sm btn-success" id="btn-commit" disabled title="Commit active transaction">COMMIT</button>
+          <button class="btn btn-sm btn-danger" id="btn-rollback" disabled title="Rollback active transaction">ROLLBACK</button>
+        </div>
+        <button class="btn btn-sm" id="btn-seed" title="Create & populate sample e-commerce schema">Seed Sample</button>
+        <button class="btn btn-sm" id="btn-refresh" title="Refresh schema and metrics">Refresh</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <div class="section-header">
+            <span>TABLES</span>
+            <span class="count-pill" id="table-count">0</span>
+          </div>
+          <div class="tree-list" id="tables-list"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-header">
+            <span>B+TREE INDEXES</span>
+            <span class="count-pill" id="index-count">0</span>
+          </div>
+          <div class="tree-list" id="indexes-list"></div>
+        </section>
+
+        <section class="sidebar-section metrics-card">
+          <div class="section-header">
+            <span>STORAGE ENGINE</span>
+          </div>
+          <div class="metric-grid" id="engine-stats"></div>
+        </section>
+      </aside>
+
+      <main class="main-pane">
+        <section class="editor-panel">
+          <div class="presets-bar">
+            <span class="presets-label">Presets:</span>
+            <button class="chip" data-preset="join">Join Orders</button>
+            <button class="chip" data-preset="agg">Revenue by Tier</button>
+            <button class="chip" data-preset="index">Index Lookup</button>
+            <button class="chip" data-preset="explain">EXPLAIN Plan</button>
+            <button class="chip" data-preset="range">Range Scan</button>
+            <button class="chip" data-preset="schema">Show Tables &amp; Indexes</button>
+          </div>
+
+          <div class="editor-box">
+            <textarea id="sql-editor" spellcheck="false" placeholder="Write SQL statements here (Ctrl+Enter to execute)..."></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <div class="editor-hint">Ctrl+Enter to execute · Multiple statements separated by <code>;</code></div>
+            <div class="action-buttons">
+              <select id="history-select" class="select-sm">
+                <option value="">Query History...</option>
+              </select>
+              <button class="btn btn-sm" id="btn-clear">Clear</button>
+              <button class="btn btn-primary" id="btn-run">Run SQL</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-panel">
+          <div class="results-header">
+            <div class="result-tabs" id="result-tabs"></div>
+            <div class="exec-metrics" id="exec-metrics"></div>
+          </div>
+          <div class="results-body" id="results-body">
+            <div class="empty-state">
+              Run a SQL query or click any table on the left to inspect data, schemas, and B+Tree execution plans.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

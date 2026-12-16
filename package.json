@@ -1,0 +1,22 @@
+{
+  "name": "stratadb",
+  "version": "1.0.0",
+  "description": "Custom Relational Database Management System (DBMS) in TypeScript with Paged Storage, B+Tree Indexes, WAL Transactions, SQL Engine, CLI REPL, and Web Studio",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "cli": "node src/cli.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "keywords": [
+    "database",
+    "dbms",
+    "rdbms",
+    "sql",
+    "btree",
+    "wal",
+    "storage-engine",
+    "typescript"
+  ],
+  "license": "MIT"
+}
